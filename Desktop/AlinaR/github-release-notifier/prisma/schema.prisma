@@ -1,0 +1,25 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL") 
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Subscription {
+  id          Int      @id @default(autoincrement())
+  email       String
+  repository  String 
+  lastSeenTag String?
+  token       String   @unique @default(uuid()) 
+  isActive    Boolean  @default(false)          
+  createdAt   DateTime @default(now())
+
+  @@unique([email, repository]) 
+}
