@@ -9,10 +9,9 @@ import { MailerService } from "./infrastructure/mailer/mailer.service.js";
 import { startScanner } from "./infrastructure/scheduler/scanner.job.js";
 
 export async function buildApp() {
-  const app = fastify({ logger: false }); // Ми використовуємо свій pino logger
+  const app = fastify({ logger: false });
   const prisma = new PrismaClient();
 
-  // Перевірка підключення (опціонально для дебагу)
   try {
     await prisma.$connect();
     console.log("Successfully connected to database");
@@ -20,7 +19,6 @@ export async function buildApp() {
     console.error("Failed to connect to DB", e);
   }
 
-  // Ініціалізація шарів (DI)
   const githubClient = new GitHubClient(process.env.GITHUB_TOKEN);
   const repository = new SubscriptionsRepository(prisma);
   const service = new SubscriptionsService(repository, githubClient);

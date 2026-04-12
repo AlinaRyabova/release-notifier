@@ -1,4 +1,3 @@
-# Build stage
 FROM node:20-alpine AS builder
 
 WORKDIR /app
@@ -10,11 +9,9 @@ RUN npm install
 
 COPY . .
 
-# Генеруємо Prisma Client та збираємо TS
 RUN npx prisma generate
 RUN npm run build
 
-# Production stage
 FROM node:20-alpine
 
 WORKDIR /app
@@ -26,5 +23,4 @@ COPY --from=builder /app/node_modules ./node_modules
 
 EXPOSE 3000
 
-# Команда старту (міграція + запуск)
 CMD ["sh", "-c", "npx prisma migrate deploy && node dist/server.js"]
